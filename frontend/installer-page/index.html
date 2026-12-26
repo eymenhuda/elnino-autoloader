@@ -223,11 +223,22 @@
 
     #detail {
       margin: 0;
-      color: var(--muted);
-      font-size: 1.15rem;
+      max-width: 110rem;
+      color: #ffffff;
+      font-size: 1.45rem;
+      font-weight: 600;
       line-height: 1.45;
       text-align: center;
       white-space: pre-line;
+    }
+
+    #detail.success {
+      max-width: none;
+      padding: 0.7rem 1.4rem;
+      border: 1px solid #ffffff;
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.4;
     }
 
     #progress {
@@ -569,6 +580,7 @@
     stopLogs();
     status.textContent = message;
     status.className = 'error';
+    detail.className = '';
     detail.textContent = '';
     progress.className = 'error';
     logContainer.className = 'error';
@@ -601,6 +613,7 @@
         status.textContent = 'Installed successfully';
         status.className = 'success';
         progress.className = 'success';
+        detail.className = 'success';
         detail.textContent = 'Reboot, then open ElNino eymenhuda\'s Fork from the homescreen. You can close this page.';
       })
       .catch(function (error) { fail(error.message); });
