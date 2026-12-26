@@ -44,11 +44,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          TAG="elnino-v1.0.5"
+          TAG="elnino-v1.0.6"
           cp installer.elf eymenhuda-elninoautoloader.elf
+          printf '%s\n' \
+            "Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42." \
+            "" \
+            "Changes in v1.0.6:" \
+            "- Compact autoloader UI: rem-based scale clamped to 8-10px (smaller on 1080p and 4K), smaller logo, title and credits, and tighter page padding/gaps." \
+            "- More room for logs: removed the console max-height cap so the log fills the screen, and reduced the log font size, line height, bottom padding and scrollbar size." \
+            "- Installer page redesigned to match the autoloader: black monochrome theme, monospace font, same compact scale, logo/title/credits header, console-style status/progress/log panel and a matching repair dialog." \
+            "- Install-complete instructions (reboot, open from homescreen, you can close this page) are now large and bold in a white bordered banner; the waiting message is larger and white too." \
+            "- Frontend version bumped from 1.0.5 to 1.0.6 so WebKit AppCache refreshes the updated pages." \
+            "" \
+            "Unchanged from v1.0.5: faster ElNino jailbreak, opt-in live probe/timing log streaming, 500 ms elfldr handoff delay, and the embedded unified autoloader with original Payload Manager v0.6.6. Installs to /data/elnino_autoloader/autoload.elf for a fully offline post-jailbreak handoff." \
+            > release-notes.md
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" \
-              --title "ElNino eymenhuda's Fork v1.0.5" \
-              --notes "Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42. v1.0.5: faster ElNino jailbreak (tighter kernel and FontRanges waits, URL-tunable), opt-in live probe/timing log streaming, 500 ms elfldr handoff delay, and the embedded unified autoloader with original Payload Manager v0.6.6. Installs to /data/elnino_autoloader/autoload.elf for a fully offline post-jailbreak handoff."
+              --title "ElNino eymenhuda's Fork v1.0.6" \
+              --notes-file release-notes.md
           fi
           gh release upload "$TAG" eymenhuda-elninoautoloader.elf --clobber
