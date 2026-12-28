@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#071522" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <title>ElNino eymenhuda's Fork - PS5 14.00 - 14.42</title>
+    <title>ElNino nayeemnazmul's Fork - PS5 14.00 - 14.42</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -14,14 +14,14 @@
         <div class="brand-row">
           <img class="project-logo" src="project-logo.png" alt="ElNino" />
           <div class="brand-copy">
-            <h1>ElNino <span class="fork-title">eymenhuda's Fork</span></h1>
+            <h1>ElNino <span class="fork-title">nayeemnazmul's Fork</span></h1>
             <p class="creators">by <strong>BreadJS</strong>, <strong>Ascend</strong> &amp; <strong>GK1899</strong></p>
             <p class="fw-detect" id="fw-detect" aria-live="polite" hidden>Detecting firmware…</p>
           </div>
         </div>
         <div class="credits-area">
           <div class="credits" aria-label="Credits">
-            <p><strong>eymenhuda's Fork</strong> — Speed &amp; UI tweaks</p>
+            <p><strong>nayeemnazmul's Fork</strong> — Error handling, 14.42 fixes &amp; GPU cleanup</p>
             <p><strong>SSN (Jaden Miller)</strong> — Gave us userland R/W</p>
             <p><strong>TFujiwara</strong> — Gave NaN subscription for GLM 5.3</p>
             <p><strong>discodrew</strong> — For using Claude subscription</p>
@@ -50,7 +50,7 @@
       <p id="success-banner" class="success-banner" role="status" hidden></p>
 
       <p id="restart-banner" class="restart-banner" role="alert" hidden>
-        Something failed &mdash; please <strong>restart your PS5</strong> and reload this page to try again.
+        &#9888; Something failed &mdash; please <strong>restart your PS5</strong> and reload this page to try again.
       </p>
     </main>
 
@@ -61,11 +61,22 @@
       (function () {
         // Offline autoloader: load src/main.js from the AppCache-cached page.
         // No query string (AppCache keys include the query) and no remote
-        // fallback, so the chain works with no network and no PC.
-        const script = document.createElement('script');
+        // fallback — the chain works with no network and no PC.
+        // Some PS5 WebKit builds expose document.body later than expected;
+        // fall back to document.head (always available after <head> is parsed).
+        var parent = document.body || document.head || document.documentElement;
+        var script = document.createElement('script');
         script.src = 'src/main.js';
         script.async = false;
-        document.body.appendChild(script);
+        script.onerror = function () {
+          try {
+            var el = document.getElementById('console');
+            if (el) el.textContent = '[-] Failed to load the ElNino chain. Please restart your PS5.\n';
+            var banner = document.getElementById('restart-banner');
+            if (banner) banner.hidden = false;
+          } catch (ignore) {}
+        };
+        parent.appendChild(script);
       })();
     </script>
   </body>
