@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 * PS5 Payload Manager source: every release now includes a `repo.json`, so the
-  autoloader can be installed and updated from inside Payload Manager.
+  installer can be downloaded and updated from inside Payload Manager.
 * Third-party notice and credit for **Galberik** by **Andrew-dll** (MIT
   License) covering the bundled ElNino `userland.js` and `arena.js` native
   helper files, which entered through the upstream BreadJS/elnino repository.
