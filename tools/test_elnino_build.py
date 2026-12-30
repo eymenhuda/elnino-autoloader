@@ -231,6 +231,8 @@ def check_repo_manifest():
     manifest = json.loads(result.stdout)
     require(len(manifest["payloads"]) == 1, "repo.json must list exactly one payload")
     payload = manifest["payloads"][0]
+    # Payload Manager drops an entry without a name, so the source cannot be added.
+    require(payload.get("name"), "repo.json needs a payload name")
     require(payload["id"] == "elnino-autoloader",
             "the payload id must stay stable or installed copies stop updating")
     require(payload["filename"] == "eymenhuda-elninoautoloader.elf",
