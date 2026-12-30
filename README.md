@@ -16,6 +16,16 @@ After the jailbreak succeeds and elfldr is listening on `127.0.0.1:9021`, the pa
 - Release page: [elnino-v1.0.7](https://github.com/eymenhuda/elnino-autoloader/releases/tag/elnino-v1.0.7)
 - Installer ELF: [`eymenhuda-elninoautoloader.elf`](https://github.com/eymenhuda/elnino-autoloader/releases/download/elnino-v1.0.7/eymenhuda-elninoautoloader.elf)
 
+### Payload Manager source URL
+
+To receive updates directly inside PS5 Payload Manager, open **Settings -> Manage Sources -> Add Source** and paste:
+
+```text
+https://github.com/eymenhuda/elnino-autoloader/releases/latest/download/repo.json
+```
+
+Available from the first release after v1.0.7.
+
 ## Features
 
 - **Firmware 14.00 - 14.42** support (14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42 offsets/calibrations bundled).
