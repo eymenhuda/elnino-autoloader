@@ -141,10 +141,26 @@ async function main() {
   mark_time('main: chain returned');
 
   if (!result.ok) {
+    const v = String(result.verdict || '');
+    const retryable = /^(?:P12FD_ENTRY_MISS|no-leak|no-OOB|HANDOFF_WRAPPER_MISS)\b/.test(v);
+    let noAutoRetry = false;
+    try { noAutoRetry = new URLSearchParams(window.location.search || '').get('noautoretry') === '1'; } catch (ignore) {}
+    let tries = 0;
+    try { tries = Number(sessionStorage.getItem('elnino_autoretry') || '0') || 0; } catch (ignore) {}
+    if (retryable && !noAutoRetry && tries < 1) {
+      try { sessionStorage.setItem('elnino_autoretry', String(tries + 1)); } catch (ignore) {}
+      set_status('Retrying (1/1)...');
+      logger.info(`verdict: ${v} - auto-retry 1/1 in 350 ms...`);
+      setTimeout(() => { try { window.location.reload(); } catch (ignore) {} }, 350);
+      return;
+    }
+    try { sessionStorage.removeItem('elnino_autoretry'); } catch (ignore) {}
+    set_status('Failed');
     logger.error(`verdict: ${result.verdict}`);
     return;
   }
 
+  try { sessionStorage.removeItem('elnino_autoretry'); } catch (ignore) {}
   show_success();
   logger.info(`pid = ${result.verdict}`);
 

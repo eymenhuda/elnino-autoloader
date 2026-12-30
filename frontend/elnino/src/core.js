@@ -21,7 +21,7 @@ const logger = {
         span.className = 'log-err';
         span.textContent = line;
         this.console.appendChild(span);
-        this.restart_notice();
+        this.restart_notice(msg);
       } else {
         this.console.append(line);
       }
@@ -37,14 +37,22 @@ const logger = {
   },
 
   // Shown once per page load, the first time an error ([-]) is logged: tells the
-  // user the run failed and they should restart. On an auto-retry the page
-  // reloads and this clears; on a dead-end it stays visible.
-  restart_notice() {
-    if (this._restart_shown) return;
-    this._restart_shown = true;
+  // user the run failed and they should restart, and surfaces the latest exact
+  // diagnostic code/reason so failures are actionable on screen.
+  restart_notice(reason) {
     try {
-      const el = document.getElementById('restart-banner');
-      if (el) el.hidden = false;
+      if (!this._restart_shown) {
+        this._restart_shown = true;
+        const el = document.getElementById('restart-banner');
+        if (el) el.hidden = false;
+      }
+      if (reason) {
+        const r = document.getElementById('restart-reason');
+        if (r) {
+          r.textContent = String(reason).replace(/\s+/g, ' ').trim().slice(0, 180);
+          r.hidden = false;
+        }
+      }
     } catch (ignore_restart) {}
   },
 };
@@ -87,6 +95,7 @@ const SCREEN_STEPS = [
   ['p12esc2-proc', 'Kernel: process credentials'],
   ['p12esc-proc', 'Kernel: process credentials'],
   ['p12esc2-sdk-rw', 'Kernel: read/write established'],
+  ['p12fd-cpupin', 'Kernel: CPU affinity pinned'],
   // ── jitshm RWX code execution ──
   ['p12fd-jitshm533', 'jitshm: create'],
   ['p12fd-jitshm534', 'jitshm: RWX alias'],
