@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+* Bumped the embedded **Payload Manager** from v0.6.6 to **v0.6.7** (latest
+  itsPLK/ps5-payload-manager release). `payloads/autoload.elf` rebuilt as
+  ps5-unified-autoloader v0.1.8 with pldmgr v0.6.7 embedded.
+
 ### Added
 * Third-party notice and credit for **Galberik** by **Andrew-dll** (MIT
   License) covering the bundled ElNino `userland.js` and `arena.js` native
