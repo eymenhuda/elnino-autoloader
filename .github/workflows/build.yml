@@ -90,3 +90,27 @@ jobs:
             --title "ElNino eymenhuda's Fork v$VERSION" \
             --notes-file release-notes.md \
             eymenhuda-elninoautoloader.elf
+
+          SHA=$(sha256sum eymenhuda-elninoautoloader.elf | awk '{print $1}')
+          DATE=$(date -u +%Y-%m-%d)
+          TAG="$TAG" SHA="$SHA" DATE="$DATE" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+
+          p = Path("repo.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          item = data["payloads"][0]
+          tag = os.environ["TAG"]
+          item["version"] = tag
+          item["last_update"] = os.environ["DATE"]
+          item["checksum"] = os.environ["SHA"]
+          item["url"] = f"https://github.com/eymenhuda/elnino-autoloader/releases/download/{tag}/eymenhuda-elninoautoloader.elf"
+          p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+          PY
+          if ! git diff --quiet repo.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add repo.json
+            git commit -m "chore: update repo.json to $TAG"
+            git push origin HEAD:main
+          fi
