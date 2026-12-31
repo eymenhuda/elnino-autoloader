@@ -29,7 +29,7 @@ frontend/elnino/          ElNino page embedded in the installer and cached by th
                           staged (helpers are inlined in src/core.js)
 frontend/installer-page/  Installer page served during caching (/install, /logs, repair)
 frontend/pointer/         Homescreen entry: firmware + __complete__ check -> versioned page
-payloads/autoload.elf     ps5-unified-autoloader v0.1.8 + original Payload Manager v0.6.6
+payloads/autoload.elf     ps5-unified-autoloader v0.1.8 + Payload Manager v0.6.7
 src/main.c                Installer entry: embedded payload install, MHD server, browser launch
 src/http_server.c         Routes and static file registry serving
 tools/build_elnino_page.py  Stages frontend/elnino -> build/autoloader

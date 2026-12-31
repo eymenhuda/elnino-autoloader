@@ -215,7 +215,7 @@ async function main() {
     const delayMatch = /^(\d+)$/.exec(delayRaw);
     const delay = delayMatch ? Math.max(0, Math.min(60000, Number(delayMatch[1]))) : 500;
     // The installer writes the bundled unified autoloader (with Payload
-    // Manager v0.6.6 embedded) to internal storage, so handoff is fully offline.
+    // Manager v0.6.7 embedded) to internal storage, so handoff is fully offline.
     // elfldr's ?uri= endpoint accepts file:/ paths.
     const defaultUrl = 'file:/data/elnino_autoloader/autoload.elf';
     const payloadUrl = params.get('autoload') || defaultUrl;

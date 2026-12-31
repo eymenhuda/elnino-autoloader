@@ -22,7 +22,7 @@ After the jailbreak succeeds and elfldr is listening on `127.0.0.1:9021`, the pa
 - **Fully offline chain**: the ElNino page is embedded in the installer, verified by AppCache, and served from the local cache afterwards. Cache-busting query strings and the remote `breadjs.github.io` fallback were removed so offline loading always hits the cache.
 - **Faster boot**: the chain scripts load in parallel with ordered execution, the minified `boot.fast.min.js` bundle is embedded instead of the full source, unused helper modules are no longer loaded, and the waits use the proven v1.0.6-safe defaults (`wait=1`, `copywait=1`, `spin=2`, FontRanges yield/stage 10 ms); faster values remain opt-in through URL overrides.
 - **Homescreen app** named **ElNino eymenhuda's Fork**, with the project's `project-logo.png` as its icon (512x512) and the installer page logo.
-- **Fully offline payload handoff**: the installer writes the bundled unified autoloader + Payload Manager v0.6.6 to `/data/elnino_autoloader/autoload.elf`; after the chain succeeds the page passes it to elfldr with a local `file:/` URI. It runs `ps5_autoloader/autoload.txt` if present, otherwise launches the Payload Manager.
+- **Fully offline payload handoff**: the installer writes the bundled unified autoloader + Payload Manager v0.6.7 to `/data/elnino_autoloader/autoload.elf`; after the chain succeeds the page passes it to elfldr with a local `file:/` URI. It runs `ps5_autoloader/autoload.txt` if present, otherwise launches the Payload Manager.
 - **Self-contained installer**: exposes the cached page over `127.0.0.1:18183`, serves `/install` and shuts down after installing. Uses title ID `ELNA00001` so it does not collide with the upstream Wobkot autoloader app.
 - **Diagnostics without required parameters**: sensible defaults work out of the box; optional URL switches are listed below.
 - **No Wobkot / Relapse dependency**: only the lean ElNino page files are staged into the installer.
@@ -40,7 +40,7 @@ If an exploit attempt fails, fully power-cycle the PS5 (standby/restart is not e
 
 ## Payloads (`autoload.txt`)
 
-The installer embeds `payloads/autoload.elf` (ps5-unified-autoloader v0.1.8 with the original Payload Manager v0.6.6, rebuilt with PS5 Payload SDK `dfcd88c` for firmware 1.00 - 14.42) and writes it to `/data/elnino_autoloader/autoload.elf`.
+The installer embeds `payloads/autoload.elf` (ps5-unified-autoloader v0.1.8 with Payload Manager v0.6.7, rebuilt with PS5 Payload SDK `dfcd88c` for firmware 1.00 - 14.42) and writes it to `/data/elnino_autoloader/autoload.elf`.
 
 After the ElNino chain succeeds, the page hands that local file to elfldr:
 
@@ -92,7 +92,7 @@ ElNino's own timing/tuning switches are also documented in the [ElNino fork READ
 frontend/elnino/            Embedded ElNino page (index.html, styles.css, logo, src/, elfldr.elf)
 frontend/installer-page/    Browser installer page served by the installer ELF
 frontend/pointer/           Homescreen app entry page (firmware check + cache marker check)
-payloads/autoload.elf       Bundled ps5-unified-autoloader v0.1.8 with original Payload Manager v0.6.6
+payloads/autoload.elf       Bundled ps5-unified-autoloader v0.1.8 with Payload Manager v0.6.7
 payloads/*.js               Upstream legacy payload helpers (not used by the ElNino page)
 tools/build_elnino_page.py  Stages the ElNino page into build/autoloader
 tools/gen_embedded_autoload.py  Compresses payloads/autoload.elf into embedded_autoload.[ch]
