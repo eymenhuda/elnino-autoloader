@@ -166,7 +166,11 @@ dispatch:
 7. on `main` (push or manual dispatch only), if `elnino-v<version>` does not
    exist yet, copies the ELF to `eymenhuda-elninoautoloader.elf` and creates
    the release with `tools/release_notes.py`, which extracts the matching
-   `## [v<version>]` section from `CHANGELOG.md`.
+   `## [v<version>]` section from `CHANGELOG.md`. The release also gets a
+   `repo.json` from `tools/repo_manifest.py`: the PS5 Payload Manager source,
+   served from the latest release at `releases/latest/download/repo.json`.
+   A release made by hand needs its own `repo.json`, and replacing an ELF by
+   hand breaks its checksum.
 
 Pull requests and pushes that keep the same `WKAL_VERSION` never create or
 overwrite a release. The legacy upstream host/pre-release workflows, PC setup

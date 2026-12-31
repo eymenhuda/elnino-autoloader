@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+* PS5 Payload Manager source: every release now includes a `repo.json`, so the
+  installer can be downloaded and updated from inside Payload Manager.
+
 ## [v1.0.8] - 2026-12-31
 
 ### Added

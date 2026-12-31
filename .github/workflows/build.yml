@@ -86,7 +86,9 @@ jobs:
             printf 'Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42.\n\n'
             python3 tools/release_notes.py "$VERSION"
           } > release-notes.md
+          python3 tools/repo_manifest.py --repo "$GITHUB_REPOSITORY" --tag "$TAG" \
+            --version "$VERSION" --elf eymenhuda-elninoautoloader.elf > repo.json
           gh release create "$TAG" \
             --title "ElNino eymenhuda's Fork v$VERSION" \
             --notes-file release-notes.md \
-            eymenhuda-elninoautoloader.elf
+            eymenhuda-elninoautoloader.elf repo.json

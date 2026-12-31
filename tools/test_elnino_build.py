@@ -4,6 +4,10 @@
 No PS5, SDK or network access is required.
 """
 
+import base64
+import datetime
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -208,12 +212,60 @@ def check_release_notes():
     require(missing.returncode != 0, "release_notes.py must fail for a missing version")
 
 
+def check_repo_manifest():
+    script = os.path.join(ROOT, "tools", "repo_manifest.py")
+    with tempfile.TemporaryDirectory() as temporary:
+        elf = os.path.join(temporary, "eymenhuda-elninoautoloader.elf")
+        with open(elf, "wb") as stream:
+            stream.write(b"\x7fELF test payload")
+        arguments = [sys.executable, script, "--repo", "someone/some-fork",
+                     "--tag", "elnino-v9.8.7", "--version", "9.8.7", "--elf"]
+        before = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        result = subprocess.run(arguments + [elf], cwd=ROOT, capture_output=True, text=True)
+        after = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        missing = subprocess.run(arguments + [elf + ".missing"],
+                                 cwd=ROOT, capture_output=True, text=True)
+    require(result.returncode == 0, "repo_manifest.py failed: " + result.stderr.strip())
+    require(missing.returncode != 0, "repo_manifest.py must fail when the ELF is missing")
+
+    manifest = json.loads(result.stdout)
+    require(len(manifest["payloads"]) == 1, "repo.json must list exactly one payload")
+    payload = manifest["payloads"][0]
+    # Payload Manager drops an entry without a name, so the source cannot be added.
+    require(payload.get("name"), "repo.json needs a payload name")
+    require(payload["id"] == "elnino-autoloader",
+            "the payload id must stay stable or installed copies stop updating")
+    require(payload["filename"] == "eymenhuda-elninoautoloader.elf",
+            "repo.json filename does not match the release asset")
+    require(payload["url"] == "https://github.com/someone/some-fork/releases/download/"
+            "elnino-v9.8.7/eymenhuda-elninoautoloader.elf",
+            "repo.json has a wrong download URL: " + payload["url"])
+    require(payload["version"] == "v9.8.7", "repo.json version must be v<WKAL_VERSION>")
+    require(payload["checksum"] == hashlib.sha256(b"\x7fELF test payload").hexdigest(),
+            "repo.json checksum does not match the ELF")
+    require(payload["last_update"] in (before, after), "repo.json last_update must be today (UTC)")
+
+    icons_path = ".github/assets/icons.json"
+    require(manifest["icons_url"] ==
+            "https://raw.githubusercontent.com/someone/some-fork/main/" + icons_path,
+            "repo.json has a wrong icons_url: " + manifest["icons_url"])
+    icon = json.loads(read(icons_path))["icons"].get(payload["icon_key"], "")
+    # Payload Manager rejects the icon catalog when a data URI exceeds this limit.
+    require(0 < len(icon) <= 12288, "the icon is missing or longer than 12288 characters")
+    prefix = "data:image/png;base64,"
+    require(icon.startswith(prefix), "the icon must be a base64 PNG data URI")
+    require(base64.b64decode(icon[len(prefix):], validate=True).startswith(b"\x89PNG\r\n\x1a\n"),
+            "the icon is not a valid PNG")
+
+
 def main():
     check_supported_list()
     check_page_staging()
     check_embedded_payload()
     check_release_notes()
-    print("ElNino build checks passed: page staging, firmware data, handoff, embedded payload and release notes.")
+    check_repo_manifest()
+    print("ElNino build checks passed: page staging, firmware data, handoff, embedded payload, "
+          "release notes and Payload Manager source.")
     return 0
 
 

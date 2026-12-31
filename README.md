@@ -16,6 +16,18 @@ After the jailbreak succeeds and elfldr is listening on `127.0.0.1:9021`, the pa
 - Release page: [elnino-v1.0.8](https://github.com/eymenhuda/elnino-autoloader/releases/tag/elnino-v1.0.8)
 - Installer ELF: [`eymenhuda-elninoautoloader.elf`](https://github.com/eymenhuda/elnino-autoloader/releases/download/elnino-v1.0.8/eymenhuda-elninoautoloader.elf)
 
+### Payload Manager source URL
+
+To receive updates directly inside PS5 Payload Manager, open it on your phone or PC (`http://<PS5-IP>:8084`), turn on **Settings -> Multiple Payload Sources**, then open **Manage Sources -> Add Source** and paste:
+
+```text
+https://github.com/eymenhuda/elnino-autoloader/releases/latest/download/repo.json
+```
+
+This only downloads the installer. Run it after every install or update, then continue from step 2 of [Install](#install-on-the-ps5).
+
+Works once the latest release includes `repo.json` (v1.0.8 and older do not).
+
 ## Features
 
 - **Firmware 14.00 - 14.42** support (14.00, 14.10, 14.20, 14.22, 14.23, 14.40 and 14.42 offsets/calibrations bundled).
@@ -114,7 +126,7 @@ No local Docker is required. Every push to `main`, pull request and manual dispa
 3. runs the local test suites (`make test`, Python 3 + Node.js),
 4. builds the SDK Docker image (with GitHub Actions layer cache) and runs `make clean all` (`BUILD_TYPE=stable`),
 5. uploads `installer.elf` as a build artifact,
-6. on `main`, if the `elnino-v<version>` release does not exist yet, publishes `eymenhuda-elninoautoloader.elf` to it with release notes taken from the matching `CHANGELOG.md` section.
+6. on `main`, if the `elnino-v<version>` release does not exist yet, publishes `eymenhuda-elninoautoloader.elf` and `repo.json` to it with release notes taken from the matching `CHANGELOG.md` section.
 
 Pull requests never publish a release. To publish a new version, bump `WKAL_VERSION`, add a matching `## [v<version>]` section to `CHANGELOG.md` and push to `main`; pushes that do not change the version leave the existing release untouched.
 
