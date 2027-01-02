@@ -1,27 +1,48 @@
 //#region Errors
 window.onerror = function (message, source, line, column, error) {
-  let msg = message;
+  var msg = message;
 
   if (error && error.stack) {
-    msg += `\n${error.stack}`;
+    msg += '\n' + error.stack;
   } else {
-    msg += `\n@${source}:${line}:${column}`;
+    msg += '\n@' + source + ':' + line + ':' + column;
   }
 
-  logger.error(msg);
+  if (typeof logger !== 'undefined' && logger.error) {
+    logger.error(msg);
+  } else {
+    try {
+      var el = document.getElementById('console');
+      if (el) {
+        el.textContent += '[-] ' + msg + '\n';
+        var banner = document.getElementById('restart-banner');
+        if (banner) banner.hidden = false;
+      }
+    } catch (ignore) {}
+  }
   return true;
 };
 
 window.onunhandledrejection = function (event) {
-  const err = event.reason;
-
-  let msg = err && err.message ? err.message : String(err);
+  var err = event.reason;
+  var msg = err && err.message ? err.message : String(err);
 
   if (err && err.stack) {
-    msg += `\n${err.stack}`;
+    msg += '\n' + err.stack;
   }
 
-  logger.error(msg);
+  if (typeof logger !== 'undefined' && logger.error) {
+    logger.error(msg);
+  } else {
+    try {
+      var el = document.getElementById('console');
+      if (el) {
+        el.textContent += '[-] ' + msg + '\n';
+        var banner = document.getElementById('restart-banner');
+        if (banner) banner.hidden = false;
+      }
+    } catch (ignore) {}
+  }
 };
 //#endregion
 
@@ -284,4 +305,18 @@ function show_success() {
 }
 //#endregion
 
-main().catch((error) => logger.error((error && error.stack) || error));
+main().catch(function (error) {
+  var msg = (error && error.stack) || error;
+  if (typeof logger !== 'undefined' && logger.error) {
+    logger.error(msg);
+  } else {
+    try {
+      var el = document.getElementById('console');
+      if (el) {
+        el.textContent += '[-] ' + String(msg) + '\n';
+        var banner = document.getElementById('restart-banner');
+        if (banner) banner.hidden = false;
+      }
+    } catch (ignore) {}
+  }
+});
